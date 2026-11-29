@@ -195,7 +195,13 @@ require('lazy').setup({
 
     {
         'nvim-telescope/telescope.nvim',
-        branch = '0.1.x',
+        -- Was branch = '0.1.x', which has been dead since 2024-05. Its previewer
+        -- calls nvim-treesitter's parsers/configs modules, which the main branch
+        -- of nvim-treesitter (used below) removed, so file previews error with
+        -- "attempt to call field 'ft_to_lang' (a nil value)". v0.1.9 switched to
+        -- the built-in vim.treesitter.language.get_lang; pin a tag rather than
+        -- master, since master now requires Nvim 0.13.
+        tag = 'v0.2.2',
         dependencies = { 'nvim-lua/plenary.nvim', 'nvim-telescope/telescope-ui-select.nvim' }
     },
     {
