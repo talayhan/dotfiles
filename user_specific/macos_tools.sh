@@ -27,6 +27,7 @@ brew_formulae=(
     'curl'
     'httpie'
     'neovim'
+    'tree-sitter-cli'   # nvim-treesitter shells out to this to compile parsers
     'tmux'
     'tmuxinator'
     'ranger'
