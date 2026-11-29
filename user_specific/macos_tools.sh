@@ -61,6 +61,7 @@ brew_formulae=(
     'doxygen'
     'plantuml'
     'typescript-language-server'
+    'rtk'               # token-compressing shell proxy for Claude Code / OpenCode
     'coreutils'         # GNU tools, so the shared scripts behave like on Linux
     'gnu-sed'
     'gnu-tar'
