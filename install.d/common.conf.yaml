@@ -47,6 +47,24 @@
     ~/.newsboat: config/newsboat
     ~/.config/gpt-cli/gpt.yml: config/gpt-cli/gpt.yml
 
+    # coding agents
+    # One file, two agents. Claude Code reads ~/.claude/CLAUDE.md as its global
+    # memory. OpenCode prefers ~/.config/opencode/AGENTS.md and only falls back to
+    # ~/.claude/CLAUDE.md, so linking both names loads the text exactly once.
+    #
+    # CLAUDE.md opens with "@RTK.md". That is not a repo file: `rtk init --global`
+    # generates ~/.claude/RTK.md beside the installed CLAUDE.md, which is how
+    # Claude Code picks up the tool's guidance. OpenCode does not expand the
+    # import, so it gets rtk a different way, from the ~/.config/opencode/plugins
+    # /rtk.ts shim that `rtk init --opencode` installs to rewrite shell commands.
+    # Both are generated and owned by rtk, so nothing here links them, and agents
+    # simply skip the import when rtk is absent.
+    #
+    # Careful after running `rtk init`: it patches ~/.claude/CLAUDE.md, which is a
+    # symlink, so the write lands in this repo. Check `git status` afterwards.
+    ~/.claude/CLAUDE.md: CLAUDE.md
+    ~/.config/opencode/AGENTS.md: CLAUDE.md
+
     # private configs (pconfigs submodule -- skipped when it is not checked out,
     # so the install still works for anyone without access to that repo)
     ~/vimwiki:
